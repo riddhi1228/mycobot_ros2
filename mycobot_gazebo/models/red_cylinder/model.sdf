@@ -17,7 +17,7 @@
       <collision name="collision">
         <geometry>
           <cylinder>
-            <radius>0.015</radius>
+            <radius>0.0125</radius>
             <length>0.35</length>
           </cylinder>
         </geometry>
@@ -32,7 +32,7 @@
             </ode>
             <torsional>
               <coefficient>0.1</coefficient>
-              <surface_radius>0.015</surface_radius>
+              <surface_radius>0.0125</surface_radius>
               <use_patch_radius>true</use_patch_radius>
             </torsional>
           </friction>

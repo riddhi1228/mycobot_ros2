@@ -24,7 +24,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 #include "control_msgs/action/follow_joint_trajectory.hpp"
-#include "control_msgs/action/gripper_command.hpp"
+#include "control_msgs/action/parallel_gripper_command.hpp"
 #include "trajectory_msgs/msg/joint_trajectory_point.hpp"
 #include "builtin_interfaces/msg/duration.hpp"
 
@@ -43,7 +43,7 @@ class ArmGripperLoopController : public rclcpp::Node
 {
 public:
     using FollowJointTrajectory = control_msgs::action::FollowJointTrajectory;
-    using GripperCommand = control_msgs::action::GripperCommand;
+    using GripperCommand = control_msgs::action::ParallelGripperCommand;
 
     /**
      * @brief Constructor for the ArmGripperLoopController class.
@@ -130,8 +130,9 @@ private:
     void sendGripperCommand(double position)
     {
         auto goal_msg = GripperCommand::Goal();
-        goal_msg.command.position = position;
-        goal_msg.command.max_effort = 5.0;
+        goal_msg.command.name = {"gripper_controller"};
+        goal_msg.command.position = {position};
+        goal_msg.command.effort = {5.0};
 
         auto send_goal_options = rclcpp_action::Client<GripperCommand>::SendGoalOptions();
         gripper_client_->async_send_goal(goal_msg, send_goal_options);

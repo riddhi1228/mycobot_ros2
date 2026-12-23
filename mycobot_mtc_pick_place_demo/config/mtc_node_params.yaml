@@ -1,7 +1,7 @@
 mtc_node:
   ros__parameters:
     # General parameters
-    execute: false
+    execute: true
     max_solutions: 25
 
     # Controller parameters
